@@ -1,0 +1,1814 @@
+/* =========================================
+   DNA / RNA SEQUENCE ANALYZER
+   Premium Dark Bioinformatics UI
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   ROOT COLORS
+========================================= */
+
+:root {
+
+    /* Background */
+    --bg-main: #080c12;
+    --bg-secondary: #0d131c;
+
+    /* Panels */
+    --panel: rgba(16, 23, 34, 0.94);
+    --panel-light: rgba(20, 29, 42, 0.92);
+
+    /* Borders */
+    --border: rgba(115, 135, 160, 0.20);
+    --border-hover: rgba(155, 138, 251, 0.45);
+
+    /* Main colors */
+    --primary: #35d0b0;
+    --primary-light: #70e4cc;
+
+    /* Secondary colors */
+    --purple: #9b8afb;
+    --purple-light: #b5a8ff;
+
+    --cyan: #58b8d1;
+    --cyan-light: #7bd0e4;
+
+    /* Text */
+    --text-main: #e8eef2;
+    --text-secondary: #98a6b5;
+    --text-muted: #657385;
+
+    /* Error */
+    --danger: #e87991;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color: var(--text-main);
+
+    min-height: 100vh;
+
+    padding: 45px 20px;
+
+    background:
+
+        radial-gradient(
+            circle at 8% 8%,
+            rgba(53, 208, 176, 0.09),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 92% 15%,
+            rgba(155, 138, 251, 0.12),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(88, 184, 209, 0.06),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #080c12,
+            #0a1018 50%,
+            #070b11
+        );
+
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+
+    width: 100%;
+
+    max-width: 1080px;
+
+    margin: auto;
+
+    padding: 32px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16, 23, 34, 0.97),
+            rgba(9, 14, 22, 0.98)
+        );
+
+    border:
+        1px solid
+        rgba(115, 135, 160, 0.20);
+
+    border-radius: 22px;
+
+    box-shadow:
+
+        0 35px 90px
+        rgba(0, 0, 0, 0.65),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.025);
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.main-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 8px 8px 30px;
+
+    margin-bottom: 30px;
+
+    border-bottom:
+        1px solid
+        rgba(115, 135, 160, 0.12);
+
+}
+
+
+/* =========================================
+   DNA LOGO
+========================================= */
+
+.logo {
+
+    width: 66px;
+
+    height: 66px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(53, 208, 176, 0.12),
+            rgba(155, 138, 251, 0.10)
+        );
+
+    border:
+        1px solid
+        rgba(155, 138, 251, 0.25);
+
+    box-shadow:
+        0 0 30px
+        rgba(155, 138, 251, 0.07);
+
+}
+
+
+/* =========================================
+   DNA ICON
+========================================= */
+
+.dna-icon {
+
+    position: relative;
+
+    width: 30px;
+
+    height: 46px;
+
+}
+
+
+.dna-icon::before,
+.dna-icon::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 4px;
+
+    height: 46px;
+
+    border-radius: 10px;
+
+}
+
+
+.dna-icon::before {
+
+    left: 5px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--primary),
+            var(--cyan)
+        );
+
+    transform:
+        rotate(18deg);
+
+}
+
+
+.dna-icon::after {
+
+    right: 5px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--purple),
+            var(--primary)
+        );
+
+    transform:
+        rotate(-18deg);
+
+}
+
+
+/* DNA bars */
+
+.dna-icon span {
+
+    position: absolute;
+
+    width: 23px;
+
+    height: 2px;
+
+    left: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--purple)
+        );
+
+    border-radius: 10px;
+
+}
+
+
+.dna-icon span:nth-child(1) {
+    top: 6px;
+}
+
+.dna-icon span:nth-child(2) {
+    top: 16px;
+}
+
+.dna-icon span:nth-child(3) {
+    top: 26px;
+}
+
+.dna-icon span:nth-child(4) {
+    top: 36px;
+}
+
+.dna-icon span:nth-child(5) {
+    top: 46px;
+}
+
+
+/* =========================================
+   HEADER CONTENT
+========================================= */
+
+.eyebrow {
+
+    display: inline-block;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    font-weight: 600;
+
+    color: var(--primary);
+
+    margin-bottom: 7px;
+
+}
+
+
+.header-content h1 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 31px;
+
+    font-weight: 500;
+
+    letter-spacing: -0.4px;
+
+    color: var(--text-main);
+
+    line-height: 1.2;
+
+}
+
+
+.header-content h1 span {
+
+    color: var(--purple-light);
+
+}
+
+
+.header-content p {
+
+    margin-top: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================
+   INPUT CARD
+========================================= */
+
+.input-section {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18, 27, 39, 0.94),
+            rgba(11, 18, 28, 0.96)
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 15px;
+
+    padding: 22px;
+
+    margin-bottom: 30px;
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.20);
+
+}
+
+
+.input-section label {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #cbd5df;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* =========================================
+   TEXTAREA
+========================================= */
+
+textarea {
+
+    width: 100%;
+
+    height: 115px;
+
+    resize: vertical;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    border:
+        1px solid
+        rgba(115, 135, 160, 0.25);
+
+    background:
+        rgba(5, 10, 17, 0.78);
+
+    color: var(--primary-light);
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    outline: none;
+
+    transition: 0.25s;
+
+}
+
+
+textarea::placeholder {
+
+    color: #536173;
+
+}
+
+
+textarea:focus {
+
+    border-color:
+        rgba(53, 208, 176, 0.55);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(53, 208, 176, 0.07);
+
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 14px;
+
+}
+
+
+button {
+
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 10px 20px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: #07100f;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            #54c8b1
+        );
+
+    cursor: pointer;
+
+    transition:
+        0.2s ease;
+
+    box-shadow:
+        0 6px 18px
+        rgba(53, 208, 176, 0.12);
+
+}
+
+
+button:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 9px 22px
+        rgba(53, 208, 176, 0.20);
+
+}
+
+
+button:active {
+
+    transform:
+        translateY(0);
+
+}
+
+
+.clear-btn {
+
+    color: #b8c3cf;
+
+    background:
+        rgba(35, 46, 59, 0.75);
+
+    border:
+        1px solid
+        rgba(115, 135, 160, 0.20);
+
+    box-shadow: none;
+
+}
+
+
+.clear-btn:hover {
+
+    border-color:
+        rgba(155, 138, 251, 0.35);
+
+    background:
+        rgba(42, 49, 68, 0.85);
+
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+.error {
+
+    margin-top: 10px;
+
+    color: var(--danger);
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================
+   RESULTS
+========================================= */
+
+.results {
+
+    animation:
+        resultAppear
+        0.4s ease;
+
+}
+
+
+.results h2 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 22px;
+
+    font-weight: 500;
+
+    color: #dce5ec;
+
+    margin-bottom: 20px;
+
+}
+
+
+.hidden {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   STAT CARDS
+========================================= */
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 28px;
+
+}
+
+
+.card {
+
+    padding: 17px;
+
+    min-height: 86px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 29, 42, 0.95),
+            rgba(12, 19, 29, 0.95)
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 12px;
+
+    transition: 0.25s;
+
+}
+
+
+.card:hover {
+
+    border-color:
+        var(--border-hover);
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.card h3 {
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    color: var(--text-muted);
+
+    margin-bottom: 7px;
+
+}
+
+
+.card p {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 21px;
+
+    color: var(--primary-light);
+
+}
+
+
+/* Different accent for cards */
+
+.card:nth-child(2) p {
+
+    color: var(--cyan-light);
+
+}
+
+
+.card:nth-child(3) p {
+
+    color: var(--purple-light);
+
+}
+
+
+.card:nth-child(4) p {
+
+    color: var(--primary-light);
+
+}
+
+
+/* =========================================
+   RESULT BOX
+========================================= */
+
+.result-box {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16, 24, 36, 0.94),
+            rgba(10, 16, 25, 0.96)
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 13px;
+
+    padding: 20px;
+
+    margin-bottom: 24px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(0, 0, 0, 0.18);
+
+}
+
+
+.result-box h3 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    color: #cdd8e2;
+
+    padding-bottom: 11px;
+
+    margin-bottom: 15px;
+
+    border-bottom:
+        1px solid
+        rgba(115, 135, 160, 0.12);
+
+}
+
+
+/* =========================================
+   NUCLEOTIDE COUNT
+========================================= */
+
+.nucleotide-count {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 12px;
+
+}
+
+
+.nucleotide-count div {
+
+    padding: 13px;
+
+    text-align: center;
+
+    border-radius: 9px;
+
+    background:
+        rgba(5, 10, 17, 0.65);
+
+    border:
+        1px solid
+        rgba(115, 135, 160, 0.15);
+
+    transition: 0.2s;
+
+}
+
+
+.nucleotide-count div:hover {
+
+    border-color:
+        rgba(155, 138, 251, 0.30);
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.nucleotide-count span {
+
+    display: block;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 16px;
+
+    color: var(--cyan);
+
+    margin-bottom: 5px;
+
+}
+
+
+.nucleotide-count strong {
+
+    font-size: 18px;
+
+    color: #dce5ec;
+
+}
+
+
+/* =========================================
+   SEQUENCE RESULTS
+========================================= */
+
+.sequence-result {
+
+    margin-bottom: 16px;
+
+}
+
+
+.sequence-result:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.sequence-result label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    color: var(--text-muted);
+
+}
+
+
+.sequence-result div {
+
+    padding: 11px 13px;
+
+    border-radius: 8px;
+
+    background:
+        rgba(4, 9, 15, 0.70);
+
+    border:
+        1px solid
+        rgba(115, 135, 160, 0.14);
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    color: #c7d3de;
+
+    word-break: break-all;
+
+}
+
+
+/* =========================================
+   CODON
+========================================= */
+
+#codonResult {
+
+    padding: 12px 13px;
+
+    border-radius: 8px;
+
+    background:
+        rgba(4, 9, 15, 0.70);
+
+    border:
+        1px solid
+        rgba(115, 135, 160, 0.14);
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    color: #c7d3de;
+
+    word-break: break-word;
+
+}
+
+
+/* =========================================
+   CHARTS SECTION
+========================================= */
+
+.charts-section {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 24px;
+
+    /* Important spacing */
+    margin-top: 34px;
+
+    margin-bottom: 32px;
+
+    padding-top: 4px;
+
+}
+
+
+/* =========================================
+   CHART BOX
+========================================= */
+
+.chart-box {
+
+    padding: 22px;
+
+    min-height: 310px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 25, 38, 0.97),
+            rgba(10, 16, 26, 0.98)
+        );
+
+    border:
+        1px solid
+        rgba(115, 135, 160, 0.20);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.25);
+
+    transition:
+        0.25s ease;
+
+}
+
+
+.chart-box:hover {
+
+    border-color:
+        rgba(155, 138, 251, 0.38);
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 16px 35px
+        rgba(0, 0, 0, 0.32);
+
+}
+
+
+.chart-box h3 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    color: #dfe7ee;
+
+    margin-bottom: 20px;
+
+}
+
+
+.chart-box canvas {
+
+    width: 100% !important;
+
+    max-height: 245px;
+
+}
+
+
+/* =========================================
+   REPORT SECTION
+========================================= */
+
+.report-section {
+
+    text-align: center;
+
+    padding: 24px;
+
+    margin-top: 6px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 25, 38, 0.90),
+            rgba(11, 17, 27, 0.95)
+        );
+
+    border:
+        1px solid
+        rgba(115, 135, 160, 0.18);
+
+    border-radius: 14px;
+
+}
+
+
+.report-section h3 {
+
+    margin-bottom: 8px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    color: #dce5ec;
+
+}
+
+
+.report-section p {
+
+    font-size: 12px;
+
+    color: var(--text-muted);
+
+    margin-bottom: 18px;
+
+}
+
+
+.report-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.report-buttons button {
+
+    min-width: 130px;
+
+}
+
+
+/* PDF */
+
+#downloadPDF {
+
+    background:
+        linear-gradient(
+            135deg,
+            #9b8afb,
+            #7e70dc
+        );
+
+    color: white;
+
+}
+
+
+/* Word */
+
+#downloadWord {
+
+    background:
+        linear-gradient(
+            135deg,
+            #58b8d1,
+            #429ab4
+        );
+
+    color: white;
+
+}
+
+
+/* Excel */
+
+#downloadExcel {
+
+    background:
+        linear-gradient(
+            135deg,
+            #35d0b0,
+            #27a98f
+        );
+
+    color: #06100e;
+
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: #080c12;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background:
+        linear-gradient(
+            180deg,
+            #28413e,
+            #30324d
+        );
+
+    border-radius: 10px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background:
+        linear-gradient(
+            180deg,
+            #356057,
+            #4b4675
+        );
+
+}
+
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes resultAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+    body {
+
+        padding: 20px 10px;
+
+    }
+
+
+    .container {
+
+        padding: 22px;
+
+    }
+
+
+    .cards {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .charts-section {
+
+        grid-template-columns:
+            1fr;
+
+        margin-top: 28px;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .container {
+
+        padding: 16px;
+
+        border-radius: 16px;
+
+    }
+
+
+    .main-header {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+
+    .header-content h1 {
+
+        font-size: 25px;
+
+    }
+
+
+    .cards {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .nucleotide-count {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+    }
+
+
+    .buttons {
+
+        flex-direction: column;
+
+    }
+
+
+    .buttons button {
+
+        width: 100%;
+
+    }
+
+
+    .report-buttons {
+
+        flex-direction: column;
+
+    }
+
+
+    .report-buttons button {
+
+        width: 100%;
+
+    }
+
+
+    .charts-section {
+
+        gap: 18px;
+
+        margin-top: 24px;
+
+    }
+
+}
+
+
+
+
+
+/* =========================================
+   NEW INPUT CONTROLS
+========================================= */
+
+.sequence-type-selector {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.radio-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    background: rgba(20, 29, 42, 0.8);
+
+    border: 1px solid
+        rgba(115, 135, 160, 0.2);
+
+    color: #aeb9c5;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+}
+
+
+.radio-option input {
+
+    accent-color: #35d0b0;
+
+}
+
+
+.file-input-wrapper {
+
+    margin-top: 14px;
+
+}
+
+
+.file-input-wrapper label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 11px;
+
+    color: #7f8d9d;
+
+}
+
+
+.file-input-wrapper input {
+
+    width: 100%;
+
+    padding: 9px;
+
+    border-radius: 8px;
+
+    background:
+        rgba(5, 10, 17, 0.65);
+
+    border: 1px solid
+        rgba(115, 135, 160, 0.18);
+
+    color: #9daab8;
+
+    font-size: 11px;
+
+}
+
+
+.loading {
+
+    margin-top: 12px;
+
+    color: #58b8d1;
+
+    font-size: 12px;
+
+}
+
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+#motifInput {
+
+    width: 100%;
+
+    padding: 11px 13px;
+
+    border-radius: 8px;
+
+    border: 1px solid
+        rgba(115, 135, 160, 0.2);
+
+    background:
+        rgba(4, 9, 15, 0.7);
+
+    color: #dce5ec;
+
+    outline: none;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+}
+
+
+#motifInput:focus {
+
+    border-color:
+        rgba(53, 208, 176, 0.5);
+
+}
+
+
+#orfResults > div {
+
+    margin-bottom: 12px;
+
+}
+
+
+#orfResults > div:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+
+/* =========================================================
+   CLINICAL LIGHT THEME — Calm blue hospital / laboratory UI
+   Appended overrides: preserves existing layout and behavior
+========================================================= */
+
+:root {
+    color-scheme: light;
+
+    --bg-main: #f2f7fb;
+    --bg-secondary: #eaf2f8;
+
+    --panel: #ffffff;
+    --panel-light: #f8fbfe;
+
+    --border: #d9e5ef;
+    --border-hover: #8eb9d8;
+
+    --primary: #397fae;
+    --primary-light: #5599c5;
+
+    --purple: #6f9fc1;
+    --purple-light: #83afd0;
+
+    --cyan: #4f9eb5;
+    --cyan-light: #70b5c8;
+
+    --text-main: #243b4d;
+    --text-secondary: #62798b;
+    --text-muted: #8195a5;
+
+    --danger: #c65d68;
+}
+
+body {
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at 8% 8%, rgba(112, 181, 200, 0.12), transparent 28%),
+        radial-gradient(circle at 92% 15%, rgba(94, 151, 194, 0.10), transparent 30%),
+        linear-gradient(135deg, #f6f9fc, #edf4f9 55%, #f7fafc);
+}
+
+.container {
+    background: #ffffff;
+    border: 1px solid #dce7f0;
+    box-shadow: 0 18px 48px rgba(45, 78, 105, 0.10);
+}
+
+.main-header {
+    border-bottom-color: #e3ebf2;
+}
+
+.logo {
+    background: linear-gradient(145deg, #e7f3fa, #edf7f8);
+    border-color: #d5e7f1;
+    box-shadow: none;
+}
+
+.dna-icon::before {
+    background: linear-gradient(to bottom, #4d91bd, #62afbd);
+}
+
+.dna-icon::after {
+    background: linear-gradient(to bottom, #78a9c9, #4d91bd);
+}
+
+.dna-icon span {
+    background: linear-gradient(90deg, #4d91bd, #75b7c5);
+}
+
+.eyebrow {
+    color: #397fae;
+}
+
+.header-content h1 {
+    color: #243b4d;
+}
+
+.header-content h1 span {
+    color: #4d8eb8;
+}
+
+.header-content p {
+    color: #6b8192;
+}
+
+.input-section,
+.card,
+.result-box,
+.chart-box,
+.report-section {
+    background: #ffffff;
+    border: 1px solid #dce7f0;
+    box-shadow: 0 5px 18px rgba(45, 78, 105, 0.055);
+}
+
+.input-section label {
+    color: #405b70;
+}
+
+textarea,
+#motifInput {
+    background: #f8fbfd;
+    color: #315d78;
+    border: 1px solid #cfdee9;
+}
+
+textarea::placeholder {
+    color: #9aabba;
+}
+
+textarea:focus,
+#motifInput:focus {
+    border-color: #6da5c9;
+    box-shadow: 0 0 0 3px rgba(79, 145, 187, 0.12);
+}
+
+button {
+    color: #ffffff;
+    background: linear-gradient(135deg, #4b91bd, #397fae);
+    box-shadow: 0 4px 12px rgba(57, 127, 174, 0.16);
+}
+
+button:hover {
+    box-shadow: 0 7px 17px rgba(57, 127, 174, 0.20);
+}
+
+.clear-btn {
+    color: #506b80;
+    background: #f1f6fa;
+    border: 1px solid #d7e3ec;
+    box-shadow: none;
+}
+
+.clear-btn:hover {
+    color: #315d78;
+    border-color: #a9c7dc;
+    background: #eaf3f9;
+}
+
+.error {
+    color: var(--danger);
+}
+
+.results h2 {
+    color: #2d4b61;
+}
+
+.card:hover,
+.chart-box:hover {
+    border-color: #a9c7dc;
+    box-shadow: 0 9px 22px rgba(45, 78, 105, 0.09);
+}
+
+.card h3 {
+    color: #7b91a2;
+}
+
+.card p {
+    color: #397fae;
+}
+
+.card:nth-child(2) p {
+    color: #438fa5;
+}
+
+.card:nth-child(3) p {
+    color: #648eaf;
+}
+
+.card:nth-child(4) p {
+    color: #397fae;
+}
+
+.result-box h3,
+.chart-box h3,
+.report-section h3 {
+    color: #34536a;
+}
+
+.result-box h3 {
+    border-bottom-color: #e6edf3;
+}
+
+.nucleotide-count div {
+    background: #f5f9fc;
+    border-color: #dce7f0;
+}
+
+.nucleotide-count div:hover {
+    border-color: #a9c7dc;
+}
+
+.nucleotide-count span {
+    color: #438fa5;
+}
+
+.nucleotide-count strong {
+    color: #34536a;
+}
+
+.sequence-result label {
+    color: #7b91a2;
+}
+
+.sequence-result div,
+#codonResult {
+    background: #f5f9fc;
+    border: 1px solid #e0e9f0;
+    color: #456174;
+}
+
+.chart-box {
+    box-shadow: 0 5px 18px rgba(45, 78, 105, 0.06);
+}
+
+.chart-box:hover {
+    border-color: #a9c7dc;
+    box-shadow: 0 9px 22px rgba(45, 78, 105, 0.09);
+}
+
+.report-section p {
+    color: #8195a5;
+}
+
+#downloadPDF {
+    background: linear-gradient(135deg, #668fb8, #527da8);
+    color: #ffffff;
+}
+
+#downloadWord {
+    background: linear-gradient(135deg, #5b9fb5, #43869e);
+    color: #ffffff;
+}
+
+#downloadExcel {
+    background: linear-gradient(135deg, #579d91, #438779);
+    color: #ffffff;
+}
+
+::-webkit-scrollbar-track {
+    background: #edf3f7;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b7cbd9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #91b1c6;
+}
+
+.sequence-type-selector .radio-option,
+.radio-option {
+    background: #f5f9fc;
+    border-color: #d9e5ee;
+    color: #526d81;
+}
+
+.radio-option input {
+    accent-color: #397fae;
+}
+
+.file-input-wrapper label {
+    color: #71889a;
+}
+
+.file-input-wrapper input {
+    background: #f8fbfd;
+    border-color: #d9e5ee;
+    color: #526d81;
+}
+
+.loading {
+    color: #438fa5;
+}
+
+/* Clear keyboard focus for clinical-form usability */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(77, 145, 189, 0.22);
+    outline-offset: 2px;
+}
+
+/* Keep native form controls consistent with the light theme */
+input,
+select {
+    color-scheme: light;
+}

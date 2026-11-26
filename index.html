@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DNA/RNA Sequence Analyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+
+    <!-- =========================
+         External Libraries
+    ========================== -->
+
+    <!-- Chart.js -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+    <!-- jsPDF -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+    ></script>
+
+    <!-- SheetJS -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"
+    ></script>
+
+    <!-- Real DOCX Generator -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/docx@9.7.1/build/index.umd.js"
+    ></script>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="main-header">
+
+        <div class="logo">
+
+            <div class="dna-icon">
+
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-content">
+
+            <span class="eyebrow">
+                BIOINFORMATICS TOOL
+            </span>
+
+            <h1>
+                DNA / RNA
+                <span>Sequence Analyzer</span>
+            </h1>
+
+            <p>
+                Analyze biological sequences with precision
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         INPUT SECTION
+    ========================== -->
+
+    <section class="input-section">
+
+        <label>
+            Sequence Type
+        </label>
+
+
+        <div class="sequence-type-selector">
+
+            <label class="radio-option">
+
+                <input
+                    type="radio"
+                    name="sequenceTypeMode"
+                    value="auto"
+                    checked
+                >
+
+                <span>Auto</span>
+
+            </label>
+
+
+            <label class="radio-option">
+
+                <input
+                    type="radio"
+                    name="sequenceTypeMode"
+                    value="dna"
+                >
+
+                <span>DNA</span>
+
+            </label>
+
+
+            <label class="radio-option">
+
+                <input
+                    type="radio"
+                    name="sequenceTypeMode"
+                    value="rna"
+                >
+
+                <span>RNA</span>
+
+            </label>
+
+        </div>
+
+
+        <label for="sequenceInput">
+
+            Enter Sequence or FASTA
+
+        </label>
+
+
+        <textarea
+            id="sequenceInput"
+            placeholder="Example:
+>Sample_01
+ATGCGATCGATCG"
+        ></textarea>
+
+
+        <!-- FASTA upload -->
+
+        <div class="file-input-wrapper">
+
+            <label for="fastaFile">
+                Upload FASTA File
+            </label>
+
+            <input
+                type="file"
+                id="fastaFile"
+                accept=".fasta,.fa,.fas,.txt"
+            >
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button id="analyzeBtn">
+                Analyze Sequence
+            </button>
+
+
+            <button
+                id="clearBtn"
+                class="clear-btn"
+            >
+                Clear
+            </button>
+
+        </div>
+
+
+        <div
+            id="loadingMessage"
+            class="loading hidden"
+        >
+            Analyzing sequence...
+        </div>
+
+
+        <div
+            id="errorMessage"
+            class="error"
+        ></div>
+
+    </section>
+
+
+
+    <!-- =========================
+         RESULTS
+    ========================== -->
+
+    <section
+        id="results"
+        class="results hidden"
+    >
+
+        <h2>
+            Analysis Results
+        </h2>
+
+
+        <!-- =========================
+             BASIC INFORMATION
+        ========================== -->
+
+        <div class="cards">
+
+
+            <div class="card">
+
+                <h3>
+                    Sequence Type
+                </h3>
+
+                <p id="sequenceType">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    Length
+                </h3>
+
+                <p id="sequenceLength">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    GC Content
+                </h3>
+
+                <p id="gcContent">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    AT Content
+                </h3>
+
+                <p id="atContent">
+                    -
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             ADVANCED STATISTICS
+        ========================== -->
+
+        <div class="result-box">
+
+            <h3>
+                Advanced Statistics
+            </h3>
+
+
+            <div class="nucleotide-count">
+
+                <div>
+                    <span>GC Count</span>
+                    <strong id="gcCount">0</strong>
+                </div>
+
+
+                <div>
+                    <span>AT Count</span>
+                    <strong id="atCount">0</strong>
+                </div>
+
+
+                <div>
+                    <span>Ambiguous</span>
+                    <strong id="ambiguousCount">0</strong>
+                </div>
+
+
+                <div>
+                    <span>Codons</span>
+                    <strong id="codonCount">0</strong>
+                </div>
+
+
+                <div>
+                    <span>GC Skew</span>
+                    <strong id="gcSkew">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    AT Skew
+                </label>
+
+                <div id="atSkew">
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             NUCLEOTIDE COUNT
+        ========================== -->
+
+        <div class="result-box">
+
+            <h3>
+                Nucleotide Count
+            </h3>
+
+
+            <div class="nucleotide-count">
+
+                <div>
+                    <span>A</span>
+                    <strong id="countA">0</strong>
+                </div>
+
+
+                <div>
+                    <span>T</span>
+                    <strong id="countT">0</strong>
+                </div>
+
+
+                <div>
+                    <span>U</span>
+                    <strong id="countU">0</strong>
+                </div>
+
+
+                <div>
+                    <span>G</span>
+                    <strong id="countG">0</strong>
+                </div>
+
+
+                <div>
+                    <span>C</span>
+                    <strong id="countC">0</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             SEQUENCE OPERATIONS
+        ========================== -->
+
+        <div class="result-box">
+
+            <h3>
+                Sequence Operations
+            </h3>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    Complement
+                </label>
+
+                <div id="complement">
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    Reverse
+                </label>
+
+                <div id="reverse">
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    Reverse Complement
+                </label>
+
+                <div id="reverseComplement">
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             CONVERSION
+        ========================== -->
+
+        <div class="result-box">
+
+            <h3>
+                Sequence Conversion
+            </h3>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    DNA → RNA
+                </label>
+
+                <div id="dnaToRna">
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    RNA → DNA
+                </label>
+
+                <div id="rnaToDna">
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             TRANSLATION
+        ========================== -->
+
+        <div class="result-box">
+
+            <h3>
+                Translation
+            </h3>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    Amino Acid Sequence
+                </label>
+
+                <div id="translationResult">
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    Start Codons
+                </label>
+
+                <div id="startCodonCount">
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    Stop Codons
+                </label>
+
+                <div id="stopCodonCount">
+                    0
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             ORF
+        ========================== -->
+
+        <div class="result-box">
+
+            <h3>
+                ORF Detection
+            </h3>
+
+
+            <div
+                id="orfResults"
+                class="sequence-result"
+            >
+                No ORFs detected.
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             CODON ANALYSIS
+        ========================== -->
+
+        <div class="result-box">
+
+            <h3>
+                Codon Usage
+            </h3>
+
+
+            <div
+                id="codonUsageResult"
+                class="sequence-result"
+            >
+                -
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             CODON LIST
+        ========================== -->
+
+        <div class="result-box">
+
+            <h3>
+                Codon Analysis
+            </h3>
+
+            <p id="codonResult">
+                -
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================
+             MOTIF SEARCH
+        ========================== -->
+
+        <div class="result-box">
+
+            <h3>
+                Motif Search
+            </h3>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    Enter Motif
+                </label>
+
+                <input
+                    id="motifInput"
+                    type="text"
+                    placeholder="Example: ATG or CG"
+                >
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button id="motifBtn">
+                    Search Motif
+                </button>
+
+            </div>
+
+
+            <div
+                id="motifResult"
+                class="sequence-result"
+            >
+                -
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             TM
+        ========================== -->
+
+        <div class="result-box">
+
+            <h3>
+                Melting Temperature
+            </h3>
+
+
+            <div class="sequence-result">
+
+                <label>
+                    Estimated Tm
+                </label>
+
+                <div id="tmResult">
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             CHARTS
+        ========================== -->
+
+        <div class="charts-section">
+
+            <div class="chart-box">
+
+                <h3>
+                    Nucleotide Distribution
+                </h3>
+
+                <canvas
+                    id="nucleotideChart"
+                ></canvas>
+
+            </div>
+
+
+            <div class="chart-box">
+
+                <h3>
+                    GC / AT Content
+                </h3>
+
+                <canvas
+                    id="contentChart"
+                ></canvas>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             REPORT
+        ========================== -->
+
+        <div class="result-box report-section">
+
+            <h3>
+                Download Analysis Report
+            </h3>
+
+
+            <p>
+                Choose a format to download
+                the complete analysis report.
+            </p>
+
+
+            <div class="report-buttons">
+
+                <button id="pdfBtn">
+                    Download PDF
+                </button>
+
+
+                <button id="wordBtn">
+                    Download DOCX
+                </button>
+
+
+                <button id="excelBtn">
+                    Download Excel
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
