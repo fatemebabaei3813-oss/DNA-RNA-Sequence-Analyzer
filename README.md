@@ -65,5 +65,3 @@ Software Engineer | Bioinformatics & AI Enthusiast
 ---
 
 *Developed as a bioinformatics and web development project.*
-
-...............................
